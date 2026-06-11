@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>FieldDeck</title>
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Facilities repair queue</p>
+          <h1>FieldDeck</h1>
+        </div>
+      </header>
+
+      <section class="metrics" aria-label="Ticket summary">
+        <div>
+          <span id="total-count">0</span>
+          <p>Total tickets</p>
+        </div>
+        <div>
+          <span id="attention-count">0</span>
+          <p>Needs attention</p>
+        </div>
+        <div>
+          <span id="unassigned-count">0</span>
+          <p>Unassigned</p>
+        </div>
+      </section>
+
+      <nav id="filters" class="filters" aria-label="Ticket filters">
+        <button class="is-active" type="button" data-status="all">All</button>
+        <button type="button" data-status="waiting">Waiting</button>
+        <button type="button" data-status="scheduled">Scheduled</button>
+        <button type="button" data-status="in-progress">In progress</button>
+        <button type="button" data-status="done">Done</button>
+      </nav>
+
+      <ul id="ticket-list" class="ticket-list" aria-live="polite"></ul>
+    </main>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
