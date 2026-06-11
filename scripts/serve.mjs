@@ -2,7 +2,8 @@ import { createServer } from "node:http";
 import { readFile } from "node:fs/promises";
 import { extname, join, normalize } from "node:path";
 
-const root = new URL("../public/", import.meta.url);
+const publicRoot = new URL("../public/", import.meta.url);
+const srcRoot = new URL("../src/", import.meta.url);
 const port = Number(process.env.PORT || 4173);
 
 const types = new Map([
@@ -12,10 +13,17 @@ const types = new Map([
   [".json", "application/json; charset=utf-8"]
 ]);
 
-createServer(async (req, res) => {
-  const rawPath = decodeURIComponent(new URL(req.url || "/", "http://localhost").pathname);
+function resolveFile(rawPath) {
   const safePath = normalize(rawPath === "/" ? "/index.html" : rawPath).replace(/^(\.\.[/\\])+/, "");
-  const fileUrl = new URL(`.${safePath}`, root);
+  if (safePath.startsWith("/src/")) {
+    return new URL(`.${safePath.slice(4)}`, srcRoot);
+  }
+  return new URL(`.${safePath}`, publicRoot);
+}
+
+const server = createServer(async (req, res) => {
+  const rawPath = decodeURIComponent(new URL(req.url || "/", "http://localhost").pathname);
+  const fileUrl = resolveFile(rawPath);
 
   try {
     const body = await readFile(fileUrl);
@@ -25,6 +33,13 @@ createServer(async (req, res) => {
     res.writeHead(404, { "content-type": "text/plain; charset=utf-8" });
     res.end("Not found");
   }
-}).listen(port, () => {
-  console.log(`FieldDeck dev server: http://localhost:${port}`);
 });
+
+const isMain = process.argv[1] && new URL(process.argv[1], "file://").pathname === new URL(import.meta.url).pathname;
+if (isMain) {
+  server.listen(port, () => {
+    console.log(`FieldDeck dev server: http://localhost:${port}`);
+  });
+}
+
+export { server, resolveFile };

@@ -10,7 +10,7 @@
     <main class="shell">
       <header class="topbar">
         <div>
-          <p class="eyebrow">Facilities repair queue</p>
+          <p class="eyebrow">Facilities dispatch board</p>
           <h1>FieldDeck</h1>
         </div>
       </header>
@@ -28,17 +28,33 @@
           <span id="unassigned-count">0</span>
           <p>Unassigned</p>
         </div>
+        <div>
+          <span id="due-today-count">0</span>
+          <p>Due today</p>
+        </div>
+        <div>
+          <span id="overdue-count">0</span>
+          <p>Overdue</p>
+        </div>
       </section>
 
       <nav id="filters" class="filters" aria-label="Ticket filters">
-        <button class="is-active" type="button" data-status="all">All</button>
-        <button type="button" data-status="waiting">Waiting</button>
-        <button type="button" data-status="scheduled">Scheduled</button>
-        <button type="button" data-status="in-progress">In progress</button>
-        <button type="button" data-status="done">Done</button>
+        <select id="filter-priority">
+          <option value="all">All priorities</option>
+          <option value="urgent">Urgent</option>
+          <option value="high">High</option>
+          <option value="normal">Normal</option>
+        </select>
+        <label class="filter-checkbox">
+          <input type="checkbox" id="filter-unassigned">
+          Unassigned only
+        </label>
       </nav>
 
-      <ul id="ticket-list" class="ticket-list" aria-live="polite"></ul>
+      <div id="board" class="board" aria-live="polite"></div>
+      <div id="empty-state" class="empty-state" hidden>
+        <p>No tickets match your current filters.</p>
+      </div>
     </main>
 
     <script type="module" src="./app.js"></script>
